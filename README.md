@@ -1,21 +1,29 @@
-# PillPing: CareCircle
+# PillPing: CareCircle — Senior Medication & Caregiver Sync
 
-An elderly-friendly medication reminder web application paired with a real-time **Caregiver Oversight Portal**, built for the **CareCircle Code-a-thon**.
+Full-stack web application built with **Node.js**, **Express**, and modular **HTML / CSS / JavaScript**, with JSON file persistence (`data/state.json`), server-side validation, and automated API tests (`node:test`).
 
-## Key Features Implemented
-- **Elderly-Friendly High-Contrast UI**: Extra-large typography, high-contrast borders, color-coded pill identifiers, and tactile buttons (`>= 64px` height) built for seniors with visual or tremor limitations.
-- **One-Tap Dose Confirmation & Snooze**: Full-screen spotlight reminder with **"I TOOK MY MEDICINE"** (calming green confirmation screen) and **"SNOOZE 15 MINS"** buttons, plus retroactive **"Already Took It"** logging.
-- **Real-Time Caregiver Dashboard**: Instant cross-tab synchronization (`BroadcastChannel` + Express REST API) showing live adherence status, 14-day color-coded compliance calendar, and compliance scorecards.
-- **30-Minute Missed Dose Escalation & Low-Refill Warnings**: Flags doses unconfirmed past 30 minutes in red and automatically alerts caregivers when pill inventory drops below 5 pills.
-- **Voice Read-Aloud, Pill Bottle Visual & Emergency SOS**: Built-in Web Speech Synthesis read-aloud button, color-matched pill bottle graphic, Web Audio API chime, Web Worker background timer, and one-tap red Emergency SOS quick dial.
+## Project Structure
 
-## How to Run Locally
-1. Install dependencies:
-   ```bash
-   npm install
-   ```
-2. Start the Express server:
-   ```bash
-   npm start
-   ```
-3. Open `http://localhost:3000` in two browser windows side-by-side (Window 1: **Senior View**, Window 2: **Caregiver Portal**) to demo live synchronization.
+- `server.js` — Express server entry point, static file serving, and error handling
+- `routes/api.js` — REST API endpoints (`/api/health`, `/api/state`, `/api/patients`, `/api/patients/:patientId/medications`, `/api/alerts`)
+- `data/store.js` — Persistent JSON storage with atomic writes and payload validation
+- `data/seedData.js` — Initial demo patient, medication, adherence, and alert dataset
+- `public/index.html` — Semantic markup for Senior View & Caregiver Portal
+- `public/css/styles.css` — Modular stylesheet extracted from inline styles
+- `public/js/app.js` — Frontend state management, SpeechSynthesis accessibility reminders, and backend API synchronization
+- `tests/api.test.js` — Automated integration tests covering validation, state persistence, medications, and alerts
+
+## Setup & Run
+
+```bash
+npm install
+npm start
+```
+
+Open `http://localhost:3000` in your browser.
+
+## Run Automated Tests
+
+```bash
+npm test
+```
